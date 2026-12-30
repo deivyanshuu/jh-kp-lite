@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[269]=[["Jamestown",-15.93,-5.72],["Wild Cattle Pound",-16.98,-5.77]];

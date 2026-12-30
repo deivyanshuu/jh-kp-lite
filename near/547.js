@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[547]=[["Bathurst Inlet",66.83,-108.03],["Ikaluktutiak",69.12,-105.03],["((Ellice River))",68.03,-103.43],["Ennadai",61.13,-100.88],["Reliance",62.7,-109.13],["Perry River",67.78,-102.37]];

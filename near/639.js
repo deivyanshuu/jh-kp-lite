@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[639]=[["Khantayskoye Ozero",86.22,90.0]];

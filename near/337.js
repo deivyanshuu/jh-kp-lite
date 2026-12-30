@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[337]=[["Piri Grande",0.07,-50.0],["Sao Sebastiao de Vicosa",0.48,-49.95],["Sucuriju",1.65,-49.95]];

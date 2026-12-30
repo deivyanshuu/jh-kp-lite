@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[591]=[["Unarteq",70.42,-21.98],["Kap Hope",70.45,-22.38],["Ittorisseq",70.45,-22.45],["Myggbukta",73.5,-21.57],["Vandreblok",70.65,-24.0]];

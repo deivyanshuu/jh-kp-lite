@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[579]=[["Kaktovik (AK)",70.13,-143.62]];

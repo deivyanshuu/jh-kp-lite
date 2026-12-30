@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[517]=[["Ikigait",59.98,-44.7],["Itilleq",59.88,-43.73],["Qaqortoq",59.9,-45.15],["Sammisoq",59.98,-43.92]];

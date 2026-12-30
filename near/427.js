@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[427]=[["Nakanoku",25.93,131.3],["Somachi",28.33,130.0]];

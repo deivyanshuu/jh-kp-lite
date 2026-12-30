@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[292]=[["Haaoipu",-9.95,-139.07],["Atouana",-9.8,-139.03],["Hakamui",-9.38,-140.0],["Nahoe",-9.75,-138.92]];

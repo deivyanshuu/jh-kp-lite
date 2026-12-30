@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[291]=[["Hakapehi",-8.93,-140.08]];

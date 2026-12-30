@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[311]=[["Victoria",-4.62,55.45],["Anse Volbert Village",-4.32,55.73],["Machabee",-4.57,55.45],["La Reunion",-4.35,55.83]];

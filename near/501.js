@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[501]=[["Aleutka",45.95,150.17],["Matsuwa",48.05,153.23],["Kastrikum",46.2,150.48],["Shchekal",46.18,150.33],["Kitoboynyy",46.85,151.78],["Kompaneysk",46.2,150.3],["Kostochko",46.85,151.85],["Kraternyy",47.13,152.25],["Makarovka",48.77,154.03],["Otomari",49.38,154.82],["Ryabinovka",46.15,150.4],["Severgino",49.15,154.5]];

@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[288]=[["Arariki",-4.52,-172.22],["Fakaofo",-9.38,-171.22],["Nambouono",-16.15,180.0],["Ritiati",-4.67,-174.53],["Salialevu",-16.97,180.0],["Tavuki",-16.8,180.0]];

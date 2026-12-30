@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[326]=[["London",1.98,-157.47],["Nabari",3.9,-159.38]];

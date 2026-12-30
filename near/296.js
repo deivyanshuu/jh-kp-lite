@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[296]=[["Puerto Ayora",-0.75,-90.32],["Correo",-1.25,-90.45],["Friedo",-1.27,-90.38],["Villamil",-0.93,-91.02],["Seymour",-0.42,-90.28]];

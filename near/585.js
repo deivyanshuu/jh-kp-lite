@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[585]=[["Ipiarjuk",73.03,-85.17],["Craig Harbour",76.2,-81.02],["Dundas Harbour",74.52,-82.4],["Grise Fiord",76.42,-82.95],["((Saputit))",70.95,-84.83],["((Shimik))",71.33,-84.95]];

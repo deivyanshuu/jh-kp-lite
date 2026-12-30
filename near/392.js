@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[392]=[["San Antonio (GU)",13.47,144.8],["Hagatna",13.47,144.75],["San Jose (MP)",15.17,145.71],["Toa (GU)",13.26,144.67],["Saipan",15.21,145.72],["Marasu (MP)",18.16,145.77],["San Jose (MP)",14.97,145.62],["Songsong (MP)",14.14,145.14]];

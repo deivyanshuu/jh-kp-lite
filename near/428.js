@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[428]=[["Higashi",24.78,141.33],["Ishino",25.45,141.3],["Motoyama",24.8,141.33],["Okimura",26.65,142.15],["Tsusaki",27.07,142.18],["Ogimura",27.07,142.2]];

@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[280]=[["Tanahtumbuh",-10.43,101.87]];

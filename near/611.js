@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[611]=[["Manyrylken",70.03,170.58],["Morport",70.02,171.43],["Ponegyrgin",70.07,170.6],["Val'karkay",70.07,171.08],["Ushakovskiy",70.98,178.5]];

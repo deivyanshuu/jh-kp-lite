@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[355]=[["Koror",7.33,134.47],["Achelap",7.63,134.63],["Adibuee",9.53,138.1],["Aimeong",7.52,134.52],["Emeleol",7.03,134.25],["Arakaso",7.47,134.6],["Imbikoean",0.38,131.03],["Bechiel",9.6,138.17],["Argutel",6.98,134.23],["Darikan",9.48,138.7],["Jimusho",6.9,134.12],["Dilong",8.07,134.7],["Urdmang",7.6,134.57],["Rarat",3.98,131.42]];

@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[410]=[["La Regente",23.07,-31.63]];

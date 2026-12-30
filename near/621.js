@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[621]=[["Eureka",80.22,-86.18]];

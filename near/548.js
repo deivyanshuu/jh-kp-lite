@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[548]=[["Arviat",61.12,-94.05],["Baker Lake",64.32,-96.02],["Chesterfield",63.33,-90.7],["Gjoa Haven",68.63,-95.92],["Kangiqtiniq",62.82,-92.08],["Padlei",61.93,-96.65],["Taloyoak",69.53,-93.53],["Tavane",62.05,-93.1],["Whale Cove",62.18,-92.6],["Wager Bay",65.93,-90.82]];

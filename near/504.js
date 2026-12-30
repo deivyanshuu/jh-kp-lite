@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[504]=[["Adak (AK)",51.88,-176.66],["Atka (AK)",52.2,-174.2],["Saint Paul (AK)",57.12,-170.28]];

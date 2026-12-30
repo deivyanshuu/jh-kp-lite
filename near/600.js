@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[600]=[["Mordyyakha",70.33,67.23],["Mys Zhelaniya",76.93,68.58],["Russkaya",76.17,62.58]];

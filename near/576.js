@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[576]=[["Perkatkun",71.13,-179.7],["Zvezdnyy",70.92,-179.6]];

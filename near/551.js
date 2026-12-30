@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[551]=[["Iqaluit",63.73,-68.5],["Qikiqtarjuaq",67.55,-64.03],["Burwell",60.42,-64.82],["Cape Dyer",66.67,-61.37],["Diana Bay",60.78,-69.83],["Iglunga",66.27,-67.15],["Kekertuk",67.53,-63.75],["Kimmirut",62.85,-69.88],["Kivitoo",67.95,-64.92],["Koartac",61.03,-69.62],["Pangnirtung",66.13,-65.75],["((Siniyah))",62.97,-64.5]];

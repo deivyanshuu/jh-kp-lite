@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[586]=[["Agparssuit",77.42,-72.67],["Kugkat",77.77,-70.3],["Etah",78.32,-72.63],["Siorapaluk",77.78,-70.75],["Kiatak",77.35,-71.47],["Kangatok",77.38,-72.47],["Qeqertarsuaq",77.42,-70.18],["Tununiq",72.7,-78.0],["Natsilivik",77.17,-70.73],["Neke",77.87,-71.62],["Ulussat",77.38,-71.07],["Upernavissuaq",77.32,-71.83]];

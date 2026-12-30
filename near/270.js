@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[270]=[["Liva",-14.03,4.02]];

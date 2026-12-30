@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[448]=[["Calheta",32.72,-17.18],["Funchal",32.63,-16.9],["Pedregal",32.8,-17.25],["Canical",32.73,-16.73],["Ponta Delgada",32.82,-16.98],["Camacha",33.08,-16.33],["Carreira",32.73,-17.22],["Seixal",32.82,-17.12]];

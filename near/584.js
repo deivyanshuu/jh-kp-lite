@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[584]=[["Fort Ross",72.02,-94.25],["Resolute",74.68,-94.9]];

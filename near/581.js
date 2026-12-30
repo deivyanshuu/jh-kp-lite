@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[581]=[["Cape Parry",70.17,-124.67],["Sachs Harbour",71.98,-125.2]];

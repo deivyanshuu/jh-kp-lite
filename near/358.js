@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[358]=[["Airek (MH)",7.27,168.83],["Finfoko",5.37,162.98],["Fomseng",5.33,163.0],["Jabooru",5.92,169.65],["Kwajaleinns (MH)",8.72,167.78],["Lele (FM)",5.0,163.03],["Niiwa (FM)",4.93,163.03],["Pelusrik",5.4,162.95]];

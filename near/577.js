@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[577]=[["Wainwright (AK)",70.64,-160.04]];

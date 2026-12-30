@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[372]=[["Ashbury",13.17,-59.53],["Baxters",13.22,-59.57],["Allmans",13.27,-59.63],["Bridgetown",13.1,-59.62],["Ocean City",13.08,-59.38]];

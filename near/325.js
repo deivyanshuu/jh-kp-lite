@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[325]=[["Manounou",4.7,-160.4]];

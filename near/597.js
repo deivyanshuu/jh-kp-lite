@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[597]=[["Finnes",70.53,30.0],["Laukvik",70.38,31.02],["Nihamman",70.15,30.35],["Sollnes",70.08,30.07],["Krognes",70.42,30.77],["Kramvik",70.25,30.85],["Kvalnes",70.22,30.48],["Langbunes",70.25,30.72],["Skallelv",70.2,30.33],["Smelror",70.4,31.02],["Syltefjord",70.57,30.23]];

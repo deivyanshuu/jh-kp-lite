@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[357]=[["Anipasu",6.82,158.3],["Palikir",6.92,158.15],["Alongot",7.35,151.83],["Maletiu",7.37,151.7],["Etiemar",7.37,151.58],["Weno",7.43,151.85],["Chorong",7.4,151.65],["Founom, Ororen (FM)",6.68,158.76],["Lohd Pah",6.78,158.28],["Nukan",7.67,151.75]];

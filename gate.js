@@ -12,12 +12,16 @@
   async function signIn() { const p = new root.firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); try { await auth.signInWithPopup(p); } catch (e) { hello(plain(e)); } }
 
   /* a bundle: { v, n } in "index", then n parts of gzip in base64. It opens to { seq, html, css }; a name in seq is a public file, an object is code */
+  const KEEP = "jhkp-app", store = () => root.caches ? caches.open(KEEP).catch(() => null) : Promise.resolve(null);
   async function bundle(name) {
-    const c = db.collection(name), h = await c.doc("index").get(); if (!h.exists) throw new Error("The app has not been uploaded yet."); const L = await Promise.all(Array.from({ length: h.data().n }, (_, i) => c.doc("p" + i).get())), s = atob(L.map(d => d.data().d).join("")), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
-    return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    const c = db.collection(name), h = await c.doc("index").get(); if (!h.exists) throw new Error("The app has not been uploaded yet."); const { v, n } = h.data(), own = name === "ejh_app", K = own ? await store() : null, at = "app-" + v;      // Vivah Milan holds the chart directory, so it is never kept on the device
+    if (K) { const r = await K.match(at).catch(() => null); if (r) return r.json(); }
+    const L = await Promise.all(Array.from({ length: n }, (_, i) => c.doc("p" + i).get())), s = atob(L.map(d => d.data().d).join("")), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    const text = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); if (K) K.keys().then(ks => Promise.all(ks.map(k => K.delete(k)))).then(() => K.put(at, new Response(text))).catch(() => {}); return JSON.parse(text);
   }
   async function run(B) {
     const st = document.createElement("style"); st.textContent = B.css; document.head.append(st); $("#gate").hidden = true; $("#app").innerHTML = B.html;
+    for (const x of B.seq) if (typeof x === "string") { const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = x; document.head.append(l); }      // all of them at once, not one after the other
     for (const x of B.seq) await new Promise((ok, no) => { const s = document.createElement("script"); if (typeof x === "string") { s.src = x; s.async = false; s.onload = ok; s.onerror = () => no(new Error("A file could not be loaded: " + x)); document.body.append(s); } else { s.textContent = x.code; document.body.append(s); ok(); } });
     const nav = $(".top nav"); if (!VIVAH && (!nav || !nav.children.length)) throw new Error("This page is from an older version. Press Ctrl + Shift + R to load the new one.");
   }
@@ -47,15 +51,18 @@
   }
   async function enter() {
     box(`<div class="hello"><p class="big">Opening…</p></div>`); try {
-      const a = await db.collection("ejh_access").doc(user.uid).get(), d = a.exists ? a.data() : {}; C.vivah = !!d.vivah; if (d.limit != null) C.limit = d.limit; C.owner = await db.collection("ejh_requests").limit(1).get().then(() => true, () => false);
+      const wait = p => p.then(v => () => v, e => () => { throw e; }), files = wait(bundle(VIVAH ? "ejh_vivah" : "ejh_app")), kept = VIVAH ? null : wait(mine().collection("charts").get()), own = db.collection("ejh_requests").limit(1).get().then(() => true, () => false);
+      const a = await db.collection("ejh_access").doc(user.uid).get(), d = a.exists ? a.data() : {}; C.vivah = !!d.vivah; if (d.limit != null) C.limit = d.limit; C.owner = await own;
       if (VIVAH) {
         if (!C.vivah && !C.owner) { box(`<div class="hello"><h1>Vivah Milan</h1><p class="big">This part opens once you have been given access.</p><p>You are signed in as ${esc(user.email)}.</p><p class="row"><button class="btn pri" type="button" id="g-ask">Ask for access</button><a class="btn" href="./">Back to Jh &amp; KP Lite</a><button class="btn lite" type="button" id="g-out">Use another account</button></p><p id="g-m" role="status"></p></div>`); return; }
-        shim(); return await run(await bundle("ejh_vivah"));
+        shim(); return await run((await files)());
       }
-      const s = await mine().collection("charts").get(); C.charts = s.docs.map(x => ({ slot: +x.id, p: JSON.parse(x.data().p) })).sort((p, q) => p.slot - q.slot); await run(await bundle("ejh_app")); const w = $("#acct"); if (w) w.innerHTML = `<span>${esc(user.displayName || user.email)}</span> <button class="btn sm lite" type="button" id="g-out">Sign out</button>`;
+      const s = (await kept)(); C.charts = s.docs.map(x => ({ slot: +x.id, p: JSON.parse(x.data().p) })).sort((p, q) => p.slot - q.slot); await run((await files)()); const w = $("#acct"); if (w) w.innerHTML = `<span>${esc(user.displayName || user.email)}</span> <button class="btn sm lite" type="button" id="g-out">Sign out</button>`;
     } catch (e) { if (C.owner && /not been uploaded/.test(e.message)) { box(`<div class="in"><h1>Jh &amp; KP Lite</h1><p class="lead">The app files are not uploaded yet. Choose app.json and vivah.json below, then reload.</p><div id="first"></div></div>`); return C.ownerPanel($("#first")); }
       box(`<div class="hello"><p class="big">Jh &amp; KP Lite could not open.</p><p class="msg" role="alert">${esc(plain(e))}</p><p class="row"><button class="btn" type="button" id="g-re">Try again</button><button class="btn lite" type="button" id="g-out">Sign out</button></p></div>`); }
   }
-  document.addEventListener("click", e => { const i = e.target.id; if (i === "g-in") signIn(); else if (i === "g-out") { stop.forEach(f => f()); try { sessionStorage.removeItem("ej.now"); } catch (x) {} auth.signOut().then(() => location.reload()); } else if (i === "g-re") location.reload(); else if (i === "g-ask") C.ask("vivah").then(() => ($("#g-m").textContent = "Your request was sent."), x => ($("#g-m").textContent = x.message)); });
+  document.addEventListener("click", e => { const i = e.target.id; if (i === "g-in") signIn(); else if (i === "g-out") { stop.forEach(f => f()); try { sessionStorage.removeItem("ej.now"); } catch (x) {} (root.caches ? caches.delete(KEEP) : Promise.resolve()).catch(() => {}).then(() => auth.signOut()).then(() => location.reload()); } else if (i === "g-re") location.reload(); else if (i === "g-ask") C.ask("vivah").then(() => ($("#g-m").textContent = "Your request was sent."), x => ($("#g-m").textContent = x.message)); });
+  /* sw.js keeps the files whose address carries their version, so a second visit does not fetch them again */
+  if (navigator.serviceWorker) navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => setTimeout(async () => { const c = await caches.open("jhkp-files"); for (const e of performance.getEntriesByType("resource")) if (e.name.startsWith(location.origin) && /[?]v=/.test(e.name) && !(await c.match(e.name))) await c.add(new Request(e.name, { cache: "force-cache" })); }, 6000)).catch(() => {});
   let first = true; auth.onAuthStateChanged(u => { const ok = u && !u.isAnonymous && u.providerData.some(p => p.providerId === "google.com"); if (!ok) { user = null; if (first || !u) hello(); first = false; return; } first = false; if (user && user.uid === u.uid) return; user = u; enter(); });
 })(window);

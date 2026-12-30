@@ -268,3 +268,8 @@ h1,h2,h3,h4,.guna .n,.now .t,.now .cells b,.win .tm,.step select{font-variant-nu
 #tt{width:min(1100px,calc(100vw - 24px))}.ttr{align-items:flex-end;gap:12px 22px;margin:12px 0}.ttr label{width:auto}.ntf{display:grid;gap:16px;margin-top:14px;justify-items:start}.ntf label,.ntf .msg{width:100%}.ntf textarea{width:100%;font:inherit;line-height:1.5;padding:10px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);resize:vertical}.ntx{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
 #tt td .nw+br+.dim{white-space:nowrap}
 .kpx .dl td small.gv{display:block;color:var(--t0);font-size:.86rem;font-weight:600;margin-left:17px}
+/* with Ketu: the same colour, its own pattern; hollow in the lists */
+:root{--trt:#ecd6e1;--trl:#6b0f3c}:root[data-theme=dark]{--trt:#3a1427;--trl:#f0a3cc}
+.p-rjkb{fill:var(--rjt)}.p-rjkl{fill:none;stroke:var(--rj);stroke-width:2.4}.p-rskb{fill:var(--rst)}.p-trikb{fill:#6b0f3c}
+.ejc .slc.k-rj.ke{fill:url(#p-rjk)}.ejc .slc.k-rs.ke{fill:url(#p-rsk)}.ejc .slc.k-tri.ke{fill:url(#p-trik)}
+.tkn.ke,.tb.ke{color:var(--ink);background-image:none}.tkn.rj.ke,.tb.rj.ke{background-color:var(--rjt);box-shadow:inset 0 0 0 2.5px var(--rj)}.tkn.rs.ke,.tb.rs.ke{background-color:var(--rst);box-shadow:inset 0 0 0 2.5px var(--rs)}.tkn.tri.ke,.tb.tri.ke{background-color:var(--trt);box-shadow:inset 0 0 0 2.5px var(--trl)}

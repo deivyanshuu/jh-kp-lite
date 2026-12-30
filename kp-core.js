@@ -62,17 +62,15 @@
   const againstOf = t => { const m = t.split(/\bnot\b/i).slice(1).join(" "); return (m.match(/\b\d{1,2}\b/g) || []).map(Number).filter(n => n >= 1 && n <= 12); };
   const sheetEvent = row => { const hs = housesOf(row[2]); return Object.assign(event(hs.length ? hs : [row[1]], againstOf(row[2])), { name: row[0], main: row[1], text: row[2] }); };
 
-  /* KP reading of a period lord: it gives what its star lord signifies; its sub lord decides whether it comes through.
-     k: 1 gives, 0 mixed, -1 against, null no link */
+  /* KP reading of a period lord, by the owner's rule: it gives the event only when every number of the event is on its card, that is among
+     the houses of the graha, its star lord and its sub lord together. Each lord is judged alone: dasha, bhukti or antar.
+     k: 1 gives, 0 every number but also one against it, -1 against, null not every number */
   function readLord(C, p, ev) {
-    const st = C.houses(C.lords[p].star), sb = C.houses(C.lords[p].sub), has = (hs, L) => hs.some(h => L.includes(h));
-    if (!ev) return { star: st, sub: sb, k: null, say: "" };
-    const sg = has(st, ev.want), sn = has(st, ev.neg), bg = has(sb, ev.want), bn = has(sb, ev.neg);
-    if (sg && !sn && (bg || !bn)) return { star: st, sub: sb, k: 1, say: bn ? "Gives, though the sub lord also shows the negating houses" : bg ? "Gives: star lord and sub lord both show the event" : "Gives through its star lord" };
-    if (sg && bg) return { star: st, sub: sb, k: 0, say: "Gives, with obstacles or delay" };
-    if (sg) return { star: st, sub: sb, k: -1, say: "Promised by the star lord, but the sub lord shows only the negating houses" };
-    if (sn) return { star: st, sub: sb, k: -1, say: "Works against the event" };
-    return { star: st, sub: sb, k: bg ? 0 : null, say: bg ? "No direct link; the sub lord supports" : "No link to the event" };
+    const own = C.houses(p), st = C.houses(C.lords[p].star), sb = C.houses(C.lords[p].sub), all = new Set([...own, ...st, ...sb]); if (!ev) return { own, star: st, sub: sb, got: [], miss: [], k: null, say: "" };
+    const got = ev.want.filter(h => all.has(h)), miss = ev.want.filter(h => !all.has(h)), no = ev.neg.filter(h => all.has(h)), full = ev.want.length > 0 && !miss.length, r = { own, star: st, sub: sb, got, miss }, l = L => L.length > 1 ? L.slice(0, -1).join(", ") + " and " + L[L.length - 1] : String(L[0]), is = L => L.length > 1 ? "are" : "is";
+    if (full) return Object.assign(r, no.length ? { k: 0, say: `${l(got)} ${is(got)} present, but so ${is(no)} ${l(no)}, against it` } : { k: 1, say: `Gives: ${got.length > 1 ? "all of " : ""}${l(got)} ${is(got)} present` });
+    if (no.length) return Object.assign(r, { k: -1, say: `Against: ${l(no)} ${is(no)} present${miss.length ? `, and ${l(miss)} ${is(miss)} missing` : ""}` });
+    return Object.assign(r, { k: null, say: ev.want.length ? got.length ? `Not complete: ${l(miss)} ${is(miss)} missing` : "None of the numbers is present" : "No link to the event" });
   }
 
   root.KPCORE = { chart, event, sheetEvent, housesOf, readLord, NINE, SEVEN };

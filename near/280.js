@@ -1,1 +1,1 @@
-(window.NEAR=window.NEAR||{})[280]=[["Tanahtumbuh",-10.43,101.87]];
+(window.NEAR=window.NEAR||{})[280]=[["Drumsite",-10.43,105.68],["Tanahtumbuh",-10.43,101.87]];

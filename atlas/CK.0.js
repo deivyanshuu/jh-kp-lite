@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["CK.0"]=[["CK","Indian/Cocos","Bantam Village|-k7|4hh"]];

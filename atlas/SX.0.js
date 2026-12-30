@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["SX.0"]=[["SX","Atlantic/South_Georgia","Grytviken|-2ig|-1ou\nStromness|-2i9|-1p6"]];

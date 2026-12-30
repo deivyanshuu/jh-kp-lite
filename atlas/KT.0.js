@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["KT.0"]=[["KT","Indian/Christmas","Drumsite|-he|4w5\nFlying Fish Cove|-hd|4w7\nSettlement|-hd|4w4\nSouth Point|-hm|4w3\nThe Settlement|-hd|4w7\nWaterfall|-hf|4w4"]];

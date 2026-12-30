@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[122]=[["Grytviken",-54.27,-36.5],["Stromness",-54.15,-36.7]];

@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["GI.0"]=[["GI","Europe/Gibraltar","Caleta|1o8|-8w\nCatalan|1o8|-8w\nCatalan Bay|1o8|-8w\nCatalan Bay Village|1o8|-8w\nGibilterra|1o8|-8x\nGibraltar|1o8|-8x\nRosia|1o7|-8x\nWaterport|1o8|-8x"]];

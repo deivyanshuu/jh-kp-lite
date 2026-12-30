@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["NR.0"]=[["NR","Pacific/Nauru","Anabar|-v|7q9\nAneber|-v|7q9\nAnibare|-w|7q9\nAnna|-u|7q8\nEnniberri|-w|7q9\nIjub|-v|7q9\nIjuh|-v|7q9\nIjuw|-v|7q9\nMueoen|-v|7q7\nRonave|-u|7q8\nUaboe|-v|7q7\nWaboe|-v|7q7\nYangor|-w|7q7\nYaren|-x|7q7"]];

@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["PC.0"]=[["PC","Pacific/Pitcairn","Adamstown|-15s|-60t"]];

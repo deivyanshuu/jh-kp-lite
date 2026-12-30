@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["MN.0"]=[["MN","Europe/Monaco","Condamine|20w|cd\nFontvieille|20w|cd\nLa Condamine|20w|cd\nMonaco|20w|cd\nMonaco-Ville|20w|cd\nMoneghetti|20w|cc\nMonte-Carlo|20w|cd"]];

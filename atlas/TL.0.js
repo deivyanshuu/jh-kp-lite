@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["TL.0"]=[["TL","Pacific/Fakaofo","Fakaofo|-fn|-7xd\nFakaofu Village|-fn|-7xf"]];

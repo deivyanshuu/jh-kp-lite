@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[169]=[["Port-aux-Francais",-49.35,70.22]];

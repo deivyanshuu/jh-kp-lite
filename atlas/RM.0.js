@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["RM.0"]=[["RM","Pacific/Majuro","Ine|bn|7y6\nJabooru|9v|7ur\nJabor|9v|7ur\nJaboru|9v|7ur\nJabwor|9v|7ur\nMajuro|bu|7xn"]];

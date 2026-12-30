@@ -1,0 +1,1 @@
+(window.NEAR=window.NEAR||{})[279]=[["Bantam Village",-12.12,96.88]];

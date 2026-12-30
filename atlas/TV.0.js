@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["TV.0"]=[["TV","Pacific/Funafuti","Asau|-ci|89s\nFongafale|-e7|8ap\nFunafuti|-e7|8ap\nKulia|-a7|87h\nLolua|-9g|85k\nMatagi|-cg|89u\nMuli|-cg|89s\nPolufale|-cg|89t\nPotufale|-cg|89t\nSaniuta|-ch|89u\nTanrake|-c3|879\nTapotali|-c3|879\nTonga|-ah|85v\nVaitupu|-ch|89t"]];

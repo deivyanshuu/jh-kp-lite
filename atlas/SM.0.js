@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["SM.0"]=[["SM","Europe/San_Marino","Acquaviva|219|kp\nFalciano|21b|ku\nPoggio di Chiesanuova|217|kp\nSan Marino|217|ks\nSerravalle|219|ku"]];

@@ -1,0 +1,1 @@
+(window.ATLAS_IN=window.ATLAS_IN||{})["NE.0"]=[["NE","Pacific/Niue","Alofi|-vp|-7v7\nAvatele|-vu|-7v7\nFatiau|-vv|-7v6\nHakupu|-vu|-7v2\nHikutivake|-vk|-7v5\nHuvalu|-vs|-7v0\nLakepa|-vn|-7v0\nLiha|-vl|-7v0\nLiku|-vq|-7uz\nMakefu|-vn|-7v7\nMamakula|-vl|-7v6\nMatalave|-vl|-7v6\nMutalau|-vk|-7v2\nNamukulu|-vl|-7v6\nTaoli|-vu|-7v5\nTuapa|-vl|-7v6"]];

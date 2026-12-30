@@ -19,6 +19,7 @@
   async function run(B) {
     const st = document.createElement("style"); st.textContent = B.css; document.head.append(st); $("#gate").hidden = true; $("#app").innerHTML = B.html;
     for (const x of B.seq) await new Promise((ok, no) => { const s = document.createElement("script"); if (typeof x === "string") { s.src = x; s.async = false; s.onload = ok; s.onerror = () => no(new Error("A file could not be loaded: " + x)); document.body.append(s); } else { s.textContent = x.code; document.body.append(s); ok(); } });
+    const nav = $(".top nav"); if (!VIVAH && (!nav || !nav.children.length)) throw new Error("This page is from an older version. Press Ctrl + Shift + R to load the new one.");
   }
 
   const mine = () => db.collection("ejh_users").doc(user.uid);

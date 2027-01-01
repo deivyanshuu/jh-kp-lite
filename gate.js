@@ -29,7 +29,7 @@
   async function signIn() { const p = new root.firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); try { await auth.signInWithPopup(p); } catch (e) { if (!C.guest) hello(plain(e)); else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert(plain(e)); } }
 
   /* a bundle: { v, n } in "index", then n parts of gzip in base64. It opens to { seq, html, css }; a name in seq is a public file, an object is code */
-  const KEEP = "jhkp-app", APPF = "app.json?v=34467790";      // the app itself is a public file; only Vivah Milan, which holds the chart directory, waits behind the rules
+  const KEEP = "jhkp-app", APPF = "app.json?v=453a3456";      // the app itself is a public file; only Vivah Milan, which holds the chart directory, waits behind the rules
   async function bundle(name) {
     if (name === "ejh_app") { const r = await fetch(APPF); if (!r.ok) throw new Error("The app could not be loaded. Check the internet and try again."); return r.json(); }
     const c = db.collection(name), h = await c.doc("index").get(); if (!h.exists) throw new Error("The app has not been uploaded yet."); const { n } = h.data();
@@ -88,9 +88,9 @@
   /* a guest: no account, charts in this browser only */
   const GK = "jhkp.guest", GC = "jhkp.guest.charts", get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, isGuest = () => !VIVAH && get(GK, 0) === 1;
   async function guest() {
-    put(GK, 1); const list = () => C.charts.map(c => ({ slot: c.slot, p: c.p })), full = "This browser does not allow saving.", need = async () => { throw new Error("Please sign in first."); };
-    Object.assign(C, { guest: true, local: true, limit: 5, charts: get(GC, []), notes: async () => [], ask: need, dropNote: need, note: async () => { throw new Error("Please sign in to send a message."); },
-      async save(p, slot) { const q = JSON.parse(JSON.stringify(p)), old = C.charts; delete q.keep; const used = old.map(c => c.slot); if (slot == null || !used.includes(slot)) { slot = 1; while (used.includes(slot)) slot++; if (slot > C.limit) throw new Error(`A guest can keep ${C.limit} charts. Delete one first.`); } C.charts = old.filter(c => c.slot !== slot).concat({ slot, p: q }).sort((a, b) => a.slot - b.slot); if (!put(GC, list())) { C.charts = old; throw new Error(full); } return slot; },
+    put(GK, 1); const list = () => C.charts.map(c => ({ slot: c.slot, p: c.p })), full = "This browser has no room or does not allow saving.", need = async () => { throw new Error("Please sign in first."); };
+    Object.assign(C, { guest: true, local: true, limit: Infinity, charts: get(GC, []), notes: async () => [], ask: need, dropNote: need, note: async () => { throw new Error("Please sign in to send a message."); },
+      async save(p, slot) { const q = JSON.parse(JSON.stringify(p)), old = C.charts; delete q.keep; const used = old.map(c => c.slot); if (slot == null || !used.includes(slot)) { slot = 1; while (used.includes(slot)) slot++; } C.charts = old.filter(c => c.slot !== slot).concat({ slot, p: q }).sort((a, b) => a.slot - b.slot); if (!put(GC, list())) { C.charts = old; throw new Error(full); } return slot; },
       async remove(slot) { C.charts = C.charts.filter(c => c.slot !== slot); if (!put(GC, list())) throw new Error(full); } });
     box(`<div class="hello"><p class="big">Opening…</p></div>`); try { await linked(); await run(await bundle("ejh_app")); $("#acct").innerHTML = `<span>Guest</span> <button class="btn sm lite" type="button" id="g-in">Sign in</button>`; } catch (e) { failed(e); }
   }

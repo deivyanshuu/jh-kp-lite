@@ -29,7 +29,7 @@
   async function signIn() { const p = new root.firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); try { await auth.signInWithPopup(p); } catch (e) { if (!C.guest) hello(plain(e)); else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert(plain(e)); } }
 
   /* a bundle: { v, n } in "index", then n parts of gzip in base64. It opens to { seq, html, css }; a name in seq is a public file, an object is code */
-  const KEEP = "jhkp-app", APPF = "app.json?v=2a588f61";      // the app itself is a public file; only Vivah Milan, which holds the chart directory, waits behind the rules
+  const KEEP = "jhkp-app", APPF = "app.json?v=dd6225ba";      // the app itself is a public file; only Vivah Milan, which holds the chart directory, waits behind the rules
   async function bundle(name) {
     if (name === "ejh_app") { const r = await fetch(APPF); if (!r.ok) throw new Error("The app could not be loaded. Check the internet and try again."); return r.json(); }
     const c = db.collection(name), h = await c.doc("index").get(); if (!h.exists) throw new Error("The app has not been uploaded yet."); const { n } = h.data();

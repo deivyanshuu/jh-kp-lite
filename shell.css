@@ -229,6 +229,7 @@ h1,h2,h3,h4,.guna .n,.now .t,.now .cells b,.win .tm,.step select{font-variant-nu
 @media(max-width:600px){.ejc .no{font-size:23px}}
 .ejc .hs.burnt{fill:url(#dagh)}.ejc .hs.hot.burnt{fill:var(--paper-2)}.dagl{stroke:var(--acc);stroke-width:1.6;opacity:.28}.ejc .w.dag{fill:var(--acc);font-weight:600;font-style:italic}
 .chg{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:12px}.chg p{margin-top:7px;font-size:.93rem;color:var(--ink-2)}.chg .stp{margin-top:0}@media(max-width:700px){.chg{grid-template-columns:minmax(0,1fr)}}
+#sh{width:min(620px,calc(100vw - 24px))}.shn{margin:14px 0}.shb{margin:16px 0 14px}.shb a.btn{text-decoration:none}
 /* the map of birthplaces */
 :root{--sea:#dfe6e4;--ground:#f7f2e8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#1b2426;--ground:#2a241c}}:root[data-theme=dark]{--sea:#1b2426;--ground:#2a241c}
 .pmap{margin-top:4px}.pm{position:relative;border:1px solid var(--line-2)}.pm canvas{display:block;width:100%;height:260px;touch-action:none;cursor:grab}.pm canvas:active{cursor:grabbing}.pmz{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}.pmz button{min-width:36px;min-height:36px;padding:0 9px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font:600 1rem/1 var(--text);cursor:pointer}.pmz button:last-child{font-size:.82rem;font-weight:400}.pmz button:hover{border-color:var(--acc);color:var(--acc)}

@@ -1,3 +1,20 @@
+/* Jh & KP Lite: a chart as a link. The birth details travel inside the link, after the #, which browsers do not send to any server.
+   pack makes the text, unpack reads it back and accepts nothing but a well-formed birth. */
+(function (root) {
+  "use strict";
+  if (root.Share) return; const enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), dec = s => new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
+  const text = (x, n) => typeof x === "string" ? x.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n) : "", day = x => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x) && !isNaN(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x;
+  const pack = (p, named) => enc(JSON.stringify([1, named ? text(p.name, 80) : "", p.sex || "", p.date, p.time, text(p.place, 120), +(+p.lat).toFixed(4), +(+p.lon).toFixed(4), p.zone || "", p.off == null ? "" : p.off, p.jul || ""]));
+  function unpack(s) {
+    try {
+      if (typeof s !== "string" || s.length > 1500 || !/^[\w-]+$/.test(s)) return null; const a = JSON.parse(dec(s)); if (!Array.isArray(a) || a[0] !== 1) return null; const [, name, sex, date, time, place, lat, lon, zone, off, jul] = a;
+      if (!day(date) || date < "1700-01-10" || date > "2300-12-20" || typeof time !== "string" || !/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(time)) return null; if (typeof lat !== "number" || typeof lon !== "number" || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) return null;
+      if (zone !== "") { if (typeof zone !== "string" || !/^[A-Za-z0-9_+\-/]{1,50}$/.test(zone)) return null; new Intl.DateTimeFormat("en", { timeZone: zone }); } if (off !== "" && !(Number.isFinite(+off) && Math.abs(+off) <= 1000)) return null; if (zone === "" && off === "") return null;
+      const p = { mode: "time", name: text(name, 80) || "Shared chart", sex: sex === "M" || sex === "F" ? sex : "", date, time, place: text(place, 120), lat, lon, zone, off: off === "" ? "" : +off }; if (day(jul)) p.jul = jul; return p;
+    } catch (e) { return null; }
+  }
+  root.Share = { pack, unpack, mark: "#share=" };
+})(typeof window !== "undefined" ? window : globalThis);
 /* Jh & KP Lite online: open to everyone as a guest, or with Google sign-in to keep charts in an account. Vivah Milan needs sign-in and the
    owner's yes. Those limits are also enforced by the database rules (firestore.rules); this file only shows people what the rules allow. */
 (function (root) {
@@ -12,7 +29,7 @@
   async function signIn() { const p = new root.firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); try { await auth.signInWithPopup(p); } catch (e) { if (!C.guest) hello(plain(e)); else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert(plain(e)); } }
 
   /* a bundle: { v, n } in "index", then n parts of gzip in base64. It opens to { seq, html, css }; a name in seq is a public file, an object is code */
-  const KEEP = "jhkp-app", APPF = "app.json?v=6fc86028";      // the app itself is a public file; only Vivah Milan, which holds the chart directory, waits behind the rules
+  const KEEP = "jhkp-app", APPF = "app.json?v=34467790";      // the app itself is a public file; only Vivah Milan, which holds the chart directory, waits behind the rules
   async function bundle(name) {
     if (name === "ejh_app") { const r = await fetch(APPF); if (!r.ok) throw new Error("The app could not be loaded. Check the internet and try again."); return r.json(); }
     const c = db.collection(name), h = await c.doc("index").get(); if (!h.exists) throw new Error("The app has not been uploaded yet."); const { n } = h.data();
@@ -62,8 +79,11 @@
     root.claude = { use: async k => k === "user" ? { id: () => user.uid } : k === "downloads" ? { save: async ({ filename, data }) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: "text/html" })); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); } } : k === "db" ? { doc: p => ({ get: async () => { const s = await col().doc(id(p)).get(); return s.exists ? wrap(s) : { exists: false, data: () => null }; }, set: o => col().doc(id(p)).set({ j: JSON.stringify(o) }), delete: () => col().doc(id(p)).delete() }), collection: () => ({ onSnapshot: (f, no) => { const u = col().onSnapshot(s => f({ docs: s.docs.map(wrap) }), no); stop.push(u); return u; } }) } : null };
   }
   /* a link such as ?chart=venus-williams opens that chart at once. The names it knows are the public people in shared.json, nothing else */
-  const want = VIVAH ? "" : new URLSearchParams(location.search).get("chart") || "";
-  async function linked() { if (!want) return; try { const p = (await (await fetch("shared.json", { cache: "no-cache" })).json())[want]; if (!p) return; sessionStorage.setItem("ej.now", JSON.stringify([p, null])); history.replaceState(null, "", location.pathname + "#chart"); } catch (e) {} }
+  const want = VIVAH ? "" : new URLSearchParams(location.search).get("chart") || "", sent = !VIVAH && location.hash.startsWith("#share=") ? location.hash.slice(7) : "";
+  if (!VIVAH) addEventListener("hashchange", e => { if (location.hash.startsWith("#share=")) { e.stopImmediatePropagation(); location.reload(); } });      // a shared link pasted into an open page
+  async function linked() {
+    if (sent) { const p = root.Share.unpack(sent); history.replaceState(null, "", location.pathname + "#chart"); try { if (p) sessionStorage.setItem("ej.now", JSON.stringify([p, null])); sessionStorage.setItem("ej.shared", p ? "1" : "0"); } catch (e) {} return; }
+    if (!want) return; try { const p = (await (await fetch("shared.json", { cache: "no-cache" })).json())[want]; if (!p) return; sessionStorage.setItem("ej.now", JSON.stringify([p, null])); history.replaceState(null, "", location.pathname + "#chart"); } catch (e) {} }
 
   /* a guest: no account, charts in this browser only */
   const GK = "jhkp.guest", GC = "jhkp.guest.charts", get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, isGuest = () => !VIVAH && get(GK, 0) === 1;
@@ -97,7 +117,7 @@
   if (navigator.serviceWorker) navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => setTimeout(async () => { const c = await caches.open("jhkp-files"); for (const e of performance.getEntriesByType("resource")) if (e.name.startsWith(location.origin) && /[?]v=/.test(e.name) && !(await c.match(e.name))) await c.add(new Request(e.name, { cache: "force-cache" })); }, 6000)).catch(() => {});
   let first = true; auth.onAuthStateChanged(u => {
     const ok = u && !u.isAnonymous && u.providerData.some(p => p.providerId === "google.com");
-    if (!ok) { user = null; if (C.guest) return; if (isGuest() || want) guest(); else if (first || !u) hello(); first = false; return; }
+    if (!ok) { user = null; if (C.guest) return; if (isGuest() || want || sent) guest(); else if (first || !u) hello(); first = false; return; }
     if (C.guest) { try { localStorage.removeItem(GK); } catch (x) {} location.reload(); return; }      // a guest who signs in starts afresh with the account
     first = false; if (user && user.uid === u.uid) return; user = u; enter();
   });
